@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,56 +13,66 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kwaaku Boamah-Powers' Portfolio",
-  description: "Computer science student and research assistant at NYU Abu Dhabi, with experience in AI, data engineering, full-stack development, and applied ML.",
+  metadataBase: new URL("https://boamahpowers.vercel.app"),
+  title: {
+    default: "Kwaaku Boamah-Powers | Software Engineer & Research Assistant",
+    template: "%s | Kwaaku Boamah-Powers",
+  },
+  description:
+    "Kwaaku Boamah-Powers is a software engineer and computer science graduate building machine learning, audio-processing, and data engineering systems.",
   keywords: [
     "Kwaaku Boamah-Powers",
-    "CLI Portfolio",
-    "Terminal Website",
-    "Computer Science Student",
-    "Research Assistant",
     "Software Engineer",
+    "Research Assistant",
+    "Computer Science",
+    "NYU Abu Dhabi",
     "AI",
     "Machine Learning",
+    "Audio Processing",
+    "Music Technology",
     "Data Engineering",
-    "Next.js",
-    "React.js",
-    "Node.js",
-    "Python",
-    "C++",
-    "JavaScript",
-    "Interactive Portfolio",
-    "Command Line Interface"
+    "Full-Stack Development",
+    "Carnatic Music",
+    "Music and Sound Cultures",
   ],
-  authors: [{ name: "Kwaaku Boamah-Powers", url: "https://boamahpowers.vercel.app/" }],
+  authors: [{ name: "Kwaaku Boamah-Powers", url: "https://boamahpowers.vercel.app" }],
   creator: "Kwaaku Boamah-Powers",
   publisher: "Kwaaku Boamah-Powers",
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "CLI.me — Kwaaku Boamah-Powers' Terminal Portfolio",
+    title: "Kwaaku Boamah-Powers | Software Engineer & Research Assistant",
     description:
-      "Welcome to my interactive terminal-inspired portfolio. Type commands to discover my projects, experience, and contact info.",
-    url: "https://boamahpowers.vercel.app/",
-    siteName: "Kwaaku Boamah-Powers' Portfolio",
+      "Explore Kwaaku Boamah-Powers' work in software engineering, machine learning, audio processing, and music technology.",
+    url: "/",
+    siteName: "Kwaaku Boamah-Powers",
     images: [
       {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Kwaaku Boamah-Powers' Portfolio",
+        alt: "Kwaaku Boamah-Powers' software engineering and research portfolio",
       },
     ],
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kwaaku Boamah-Powers' Portfolio",
+    title: "Kwaaku Boamah-Powers | Software Engineer & Research Assistant",
     description:
-      "Software engineer & cybersecurity enthusiast. Explore my projects and skills via an interactive terminal interface.",
+      "Explore work in software engineering, machine learning, audio processing, and music technology.",
     images: ["/og-image.svg"],
   },
   icons: {
     icon: "/favicon.png",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
