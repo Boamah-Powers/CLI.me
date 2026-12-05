@@ -7,10 +7,10 @@ import type { PortfolioSection } from '@/app/lib/portfolioSections';
 import MusicPlayer from '@/app/components/MusicPlayer';
 
 type PlainThemeProps = {
-  section: PortfolioSection;
+  section?: PortfolioSection;
 };
 
-export default function PlainTheme({ section }: PlainThemeProps) {
+export default function PlainTheme({ section = 'about' }: PlainThemeProps) {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 md:flex-row md:px-8 lg:px-12">
