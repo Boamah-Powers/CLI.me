@@ -96,7 +96,7 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
     {
       id: 'coreeeee',
       title: 'Coreeeee',
-      src: '/music/coreeeee.wav',
+      src: 'https://res.cloudinary.com/h299yljy/video/upload/v1796464943/coreeeee_cf4di7.wav',
       description: '',
       year: '',
       tags: ['']
@@ -104,7 +104,7 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
     {
       id: 'its-a-mess',
       title: "It's a mess",
-      src: '/music/its%20a%20mess.wav',
+      src: 'https://res.cloudinary.com/h299yljy/video/upload/v1796465039/its_a_mess_cysahl.wav',
       description: '',
       year: '',
       tags: ['']
@@ -112,7 +112,7 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
     {
       id: 'nostalgia-fusion',
       title: 'Nostalgia Fusion',
-      src: '/music/nostalgia-fusion.wav',
+      src: 'https://res.cloudinary.com/h299yljy/video/upload/v1796465118/nostalgia-fusion_uemnlx.wav',
       description: '',
       year: '',
       tags: ['']
@@ -120,7 +120,7 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
     {
       id: 'pump',
       title: 'Pump',
-      src: '/music/pump.wav',
+      src: 'https://res.cloudinary.com/h299yljy/video/upload/v1796464852/pump_giylmt.wav',
       description: '',
       year: '',
       tags: ['']

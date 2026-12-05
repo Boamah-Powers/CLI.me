@@ -182,6 +182,7 @@ export default function MusicPlayer({ tracks }: MusicPlayerProps) {
           <audio
             ref={audioRef}
             src={currentTrack.src}
+            crossOrigin="anonymous"
             preload="metadata"
             onPlay={() => setIsPlaying(true)}
             onPause={event => {
