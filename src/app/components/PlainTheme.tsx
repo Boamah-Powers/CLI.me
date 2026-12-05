@@ -1,26 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { profileData } from '@/app/lib/profileData';
-import { motion } from 'framer-motion';
+import { portfolioSections } from '@/app/lib/portfolioSections';
+import type { PortfolioSection } from '@/app/lib/portfolioSections';
 import MusicPlayer from '@/app/components/MusicPlayer';
 
-export default function PlainTheme() {
-  const sectionLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Music', href: '#music' },
-    { label: 'Contact', href: '#contact' }
-  ];
+type PlainThemeProps = {
+  section: PortfolioSection;
+};
 
+export default function PlainTheme({ section }: PlainThemeProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen bg-white text-gray-900"
-    >
+    <div className="min-h-screen bg-white text-gray-900">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 md:flex-row md:px-8 lg:px-12">
         <aside className="md:sticky md:top-8 md:h-fit md:w-64 lg:w-72">
           <div className="rounded-none border border-gray-200 bg-gray-50 p-5 shadow-sm">
@@ -31,14 +23,19 @@ export default function PlainTheme() {
 
             <nav aria-label="Section navigation">
               <ul className="space-y-2 text-sm">
-                {sectionLinks.map(link => (
-                  <li key={link.href}>
-                    <a
+                {portfolioSections.map(link => (
+                  <li key={link.id}>
+                    <Link
                       href={link.href}
-                      className="block rounded-sm border border-transparent px-3 py-2 text-gray-700 transition-colors hover:border-gray-200 hover:bg-white hover:text-gray-900"
+                      aria-current={section === link.id ? 'page' : undefined}
+                      className={`block rounded-sm border px-3 py-2 transition-colors ${
+                        section === link.id
+                          ? 'border-gray-200 bg-white text-gray-900'
+                          : 'border-transparent text-gray-700 hover:border-gray-200 hover:bg-white hover:text-gray-900'
+                      }`}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -51,12 +48,12 @@ export default function PlainTheme() {
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-gray-500">Portfolio</p>
           </header>
 
-          <section id="about" className="mb-12 scroll-mt-24">
+          {section === 'about' && <section id="about" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">About Me</h2>
           <p className="text-gray-700 leading-relaxed">{profileData.about}</p>
-        </section>
+        </section>}
 
-        <section id="experience" className="mb-12 scroll-mt-24">
+        {section === 'experience' && <section id="experience" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Experience</h2>
           <div className="space-y-6">
             {profileData.experiences.map(experience => (
@@ -77,9 +74,9 @@ export default function PlainTheme() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section id="skills" className="mb-12 scroll-mt-24">
+        {section === 'skills' && <section id="skills" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Skills</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
@@ -115,9 +112,9 @@ export default function PlainTheme() {
               </ul>
             </div>
           </div>
-        </section>
+        </section>}
 
-        <section id="projects" className="mb-12 scroll-mt-24">
+        {section === 'projects' && <section id="projects" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Projects</h2>
           <div className="space-y-8">
             {profileData.projects.map(project => (
@@ -152,14 +149,34 @@ export default function PlainTheme() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section id="music" className="mb-12 scroll-mt-24">
+        {section === 'papers' && <section id="papers" className="mb-12 scroll-mt-24">
+          <h2 className="text-2xl font-semibold mb-4">Papers</h2>
+          <div className="space-y-4">
+            {profileData.papers.map(paper => (
+              <article key={paper.id} className="border rounded-lg p-6 bg-gray-50">
+                <h3 className="text-xl font-semibold mb-2">{paper.title}</h3>
+                <p className="text-gray-700 mb-4">{paper.abstract}</p>
+                <a
+                  href={paper.link}
+                  className="text-blue-600 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View paper in browser →
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>}
+
+        {section === 'music' && <section id="music" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Music</h2>
           <MusicPlayer tracks={profileData.music} />
-        </section>
+        </section>}
 
-        <section id="contact" className="scroll-mt-24">
+        {section === 'contact' && <section id="contact" className="scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Contact</h2>
           <div className="space-y-2 text-gray-700">
             <p>Email: {profileData.contact.email}</p>
@@ -186,9 +203,9 @@ export default function PlainTheme() {
               </a>
             </p>
           </div>
-        </section>
+        </section>}
         </main>
       </div>
-    </motion.div>
+    </div>
   );
 }

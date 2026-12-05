@@ -169,6 +169,21 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
     }
   ],
 
+  papers: [
+    {
+      id: '630_lbd',
+      title: 'Kon-Tools: A Symbolic-to-Audio Toolchain for Carnatic Music Percussion',
+      abstract: 'We introduce two recently-developed applications for the generation and audition of percussive sequences in Carnatic music: KonComp and KonMIDI. KonComp enables the supervised automatic generation of konnakol sequences through autocompletion of typed konnakol syllables, and KonMIDI is a text-to-MIDI conversion of konnakol text (e.g. produced by KonComp) to mridangam strokes played by a custom-developed VST instrument.',
+      link: '/papers/630_lbd.pdf'
+    },
+    {
+      id: '631_lbd',
+      title: 'The Anantapadmanabhan Collection: An Annotated Dataset for Computational Carnatic Percussion',
+      abstract: 'Computational research on Carnatic percussion is constrained by the limited availability of datasets that combine high-quality recordings with symbolic representations and musical annotations. We introduce the Anantapadmanabhan Collection, an ongoing effort to address this gap. The collection covers mridangam, konnakol, and kanjira recordings by Carnatic percussion artist Akshay Anantapadmanabhan, spanning pedagogical lessons, composed rhythmic sequences, grooves, time-scale variations, and isolated strokes. Symbolic transcriptions and onset timings are currently available for the lesson material. The remaining components carry metadata only, with sequence-level annotations under development. The collection supports work on automatic transcription, symbolic representation, rhythmic structure modeling, and rhythm generation in Carnatic music.',
+      link: '/papers/631_lbd.pdf'
+    }
+  ],
+
   contact: {
     email: 'kb4242@nyu.edu',
     github: 'https://github.com/Boamah-Powers',
