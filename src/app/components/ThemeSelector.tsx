@@ -7,16 +7,17 @@ export default function ThemeSelector() {
   const { currentTheme, setTheme } = useThemeStore();
 
   return (
-    <div className="fixed top-4 right-4 z-50">
-      <div className="flex items-center gap-2 bg-terminal-dark/50 p-2 rounded-lg">
+    <nav className="fixed top-4 right-4 z-50" aria-label="Portfolio themes">
+      <div className="flex items-center gap-1 rounded-lg border border-gray-200 bg-white/95 p-1.5 shadow-lg backdrop-blur">
         {themes.map((theme) => (
           <button
             key={theme.id}
             onClick={() => setTheme(theme.id)}
-            className={`px-3 py-1 rounded-md transition-colors ${
+            aria-pressed={currentTheme.id === theme.id}
+            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${
               currentTheme.id === theme.id
-                ? 'bg-terminal-green text-terminal-dark'
-                : 'text-terminal-green hover:bg-terminal-green/20'
+                ? 'bg-gray-900 text-white'
+                : 'text-gray-700 hover:bg-gray-100'
             }`}
             title={theme.description}
           >
@@ -24,6 +25,6 @@ export default function ThemeSelector() {
           </button>
         ))}
       </div>
-    </div>
+    </nav>
   );
 } 

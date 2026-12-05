@@ -94,34 +94,36 @@ My experience spans software engineering internships at Intuit and Buzz Mobility
 
   music: [
     {
-      id: 1,
-      title: 'Studio Session I',
-      type: 'Single',
-      year: '2026',
-      mood: 'ambient / experimental',
-      description: 'A short-form release blending ambient textures, rhythmic experimentation, and field-recording influences.',
-      tags: ['ambient', 'live', 'field recordings'],
-      link: '#'
+      id: 'coreeeee',
+      title: 'Coreeeee',
+      src: '/music/coreeeee.wav',
+      description: '',
+      year: '',
+      tags: ['']
     },
     {
-      id: 2,
-      title: 'Late Signal',
-      type: 'Demo',
-      year: '2025',
-      mood: 'minimal / electronic',
-      description: 'Mid-tempo electronic material shaped by restrained percussion, tonal drift, and a focus on atmosphere.',
-      tags: ['electronic', 'minimal', 'loop-based'],
-      link: '#'
+      id: 'its-a-mess',
+      title: "It's a mess",
+      src: '/music/its%20a%20mess.wav',
+      description: '',
+      year: '',
+      tags: ['']
     },
     {
-      id: 3,
-      title: 'Unfolding',
-      type: 'Live session',
-      year: '2024',
-      mood: 'organic / improvisational',
-      description: 'An improvised live-session study exploring layered instrumentation, improvisation, and dynamic pacing.',
-      tags: ['live', 'improv', 'organic'],
-      link: '#'
+      id: 'nostalgia-fusion',
+      title: 'Nostalgia Fusion',
+      src: '/music/nostalgia-fusion.wav',
+      description: '',
+      year: '',
+      tags: ['']
+    },
+    {
+      id: 'pump',
+      title: 'Pump',
+      src: '/music/pump.wav',
+      description: '',
+      year: '',
+      tags: ['']
     }
   ],
 

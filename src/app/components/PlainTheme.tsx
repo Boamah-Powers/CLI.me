@@ -2,6 +2,7 @@
 
 import { profileData } from '@/app/lib/profileData';
 import { motion } from 'framer-motion';
+import MusicPlayer from '@/app/components/MusicPlayer';
 
 export default function PlainTheme() {
   const sectionLinks = [
@@ -155,25 +156,7 @@ export default function PlainTheme() {
 
         <section id="music" className="mb-12 scroll-mt-24">
           <h2 className="text-2xl font-semibold mb-4">Music</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {profileData.music.map(release => (
-              <div key={release.id} className="border border-black bg-gray-100 p-4">
-                <div className="mb-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-gray-600">
-                  <span>{release.type}</span>
-                  <span>{release.year}</span>
-                </div>
-                <h3 className="text-xl font-bold uppercase">{release.title}</h3>
-                <p className="mt-2 text-sm text-gray-700">{release.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {release.tags.map(tag => (
-                    <span key={tag} className="rounded-full bg-white px-2 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-gray-700 border border-gray-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <MusicPlayer tracks={profileData.music} />
         </section>
 
         <section id="contact" className="scroll-mt-24">
